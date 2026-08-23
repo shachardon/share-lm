@@ -90,7 +90,7 @@ var SHARELM_SELECTORS = {
       name: "Perplexity",
       url_pattern: "perplexity.ai",
       detection: null,
-      user_msg: ".font-display.text-pretty",
+      user_msg: "span.block > span.block",
       bot_msg: "div.prose"
     },
     cohere: {
