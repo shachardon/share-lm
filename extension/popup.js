@@ -303,9 +303,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 let result = '';
                 let lineLength = 0;
 
-                for (let i = 0; i < conversation.length; i++) {
-                  result += conversation[i];
-                  if (conversation[i] === ' ') {
+                // Iterate by code point (not UTF-16 unit) so emoji are never split.
+                for (const ch of conversation) {
+                  result += ch;
+                  if (ch === ' ' || ch === '\n') {
                     lineLength = 0;
                   } else {
                     lineLength += 1;
@@ -319,14 +320,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 conversation = result;
 
                 // Display only the first 50 characters of the conversation initially.
-                let truncatedText = conversation.length > 50 ? conversation.slice(0, 50) + "..." : conversation;
+                const conversationChars = Array.from(conversation);
+                let truncatedText = conversationChars.length > 50 ? conversationChars.slice(0, 50).join('') + "..." : conversation;
 
                 // Create a div to hold the truncated text and "Read More" link
                 const contentDiv = document.createElement("div");
                 contentDiv.textContent = truncatedText;
 
                 // If the conversation is long, add a "Read More" link to expand it
-                if (conversation.length > 50) {
+                if (conversationChars.length > 50) {
                   const readMoreLink = document.createElement("a");
                   readMoreLink.textContent = "Read More";
                   readMoreLink.href = "#";

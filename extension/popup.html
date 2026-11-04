@@ -89,6 +89,13 @@
     .hidden {
       display: none;
     }
+    /* Pin the document width: Chrome sizes the popup window from the
+       document's preferred width, and an unconstrained <html> can grow it
+       up to the 800px maximum. 300px body + 2*10px padding = 320px. */
+    html {
+      width: 320px;
+      overflow-x: hidden;
+    }
     body {
       width: 300px;
       padding: 10px;

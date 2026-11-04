@@ -27,34 +27,30 @@ var SHARELM_SELECTORS = {
       name: "ChatGPT",
       url_pattern: "chatgpt.com",
       url_pattern_alt: "chat.openai.com",
-      detection: "body > div:nth-child(5) > div.flex.h-svh.w-screen.flex-col",
-      detection_fallback: "body > div.flex.h-svh.w-screen.flex-col",
-      user_msg: "[data-message-author-role=\"user\"]",
-      bot_msg: "[data-message-author-role=\"assistant\"]",
+      detection: "div#root > div.relative.flex.flex-col",
+      detection_fallback: "body > div#root",
+      user_msg: "[data-user-message-bubble=\"true\"]",
+      bot_msg: "[data-markdown-text-style=\"assistant-message\"]",
       link_selector: "span.max-w-full.grow.truncate.overflow-hidden.text-center"
     },
     claude: {
       name: "Claude",
       url_pattern: "claude.ai",
-      detection: "div#root div#main-content",
-      detection_fallback: "div#main-content",
+      detection: "div#root > div.cds-root",
+      detection_fallback: "div#root",
       user_msg: "[data-testid=\"user-message\"]",
-      bot_msg: ".font-claude-response",
+      bot_msg: "[data-testid=\"assistant-message\"] > div.flex-col",
       link_selector: "span.text-nowrap.text-text-300.break-all.truncate.font-normal.group-hover\\/tag\\:text-text-200"
     },
     grok: {
       name: "Grok",
       url_pattern: "grok.com",
-      detection: "body > div[class*=\"group/sidebar-wrapper\"][class*=\"h-svh\"][class*=\"bg-sidebar\"]",
-      user_msg: "[class=\"relative group flex flex-col justify-center w-full max-w-[var(--content-max-width)] pb-0.5 items-end\"]",
-      bot_msg: "[class=\"message-bubble relative rounded-3xl text-primary min-h-7 prose dark:prose-invert break-words prose-p:opacity-100 prose-strong:opacity-100 prose-li:opacity-100 prose-ul:opacity-100 prose-ol:opacity-100 prose-ul:my-1 prose-ol:my-1 prose-li:my-2 last:prose-li:mb-3 prose-li:ps-1 prose-li:ms-1 w-full max-w-none\"]",
+      detection: "body > div[class*=\"group/sidebar-wrapper\"][class*=\"h-svh\"]",
+      user_msg: "[data-testid=\"user-message\"] .response-content-markdown",
+      bot_msg: "[data-testid=\"assistant-message\"]",
       sub_bot_selectors: [
-        "[class=\"response-content-markdown markdown [&_a:not(.not-prose)]:text-current [&_a:not(.not-prose):hover]:text-primary [&_a:not(.not-prose):hover]:decoration-primary [&_a:not(.not-prose)]:underline [&_a:not(.not-prose)]:decoration-primary/30 [&_a:not(.not-prose)]:underline-offset-2 [&_h2:not(.not-prose):first-child]:mt-0 [&_h3:not(.not-prose):first-child]:mt-0 [&_h4:not(.not-prose):first-child]:mt-0\"]",
-        "[class=\"response-content-markdown markdown [&_a:not(.not-prose)]:text-current [&_a:not(.not-prose):hover]:text-primary [&_a:not(.not-prose):hover]:decoration-primary [&_a:not(.not-prose)]:underline [&_a:not(.not-prose)]:decoration-primary/30 [&_a:not(.not-prose)]:underline-offset-2\"]",
-        "[class=\"relative not-prose @container/code-block [&_div+div]:!mt-0 mt-3 mb-3 @md:-mx-4 @md:-mr-4\"]",
-        "[class=\"flex cursor-pointer rounded-2xl border border-border-l1 bg-surface-l2 hover:bg-surface-l4-hover dark:hover:bg-surface-l3\"]",
-        "[class=\"relative response-content-markdown markdown [&_a:not(.not-prose)]:text-current [&_a:not(.not-prose):hover]:text-primary [&_a:not(.not-prose):hover]:decoration-primary [&_a:not(.not-prose)]:underline [&_a:not(.not-prose)]:decoration-primary/30 [&_a:not(.not-prose)]:underline-offset-2 [&_h2:not(.not-prose):first-child]:mt-0 [&_h3:not(.not-prose):first-child]:mt-0 [&_h4:not(.not-prose):first-child]:mt-0\"]",
-        "[class=\"relative response-content-markdown markdown [&_a:not(.not-prose)]:text-current [&_a:not(.not-prose):hover]:text-primary [&_a:not(.not-prose):hover]:decoration-primary [&_a:not(.not-prose)]:underline [&_a:not(.not-prose)]:decoration-primary/30 [&_a:not(.not-prose)]:underline-offset-2\"]"
+        ".response-content-markdown",
+        "[id^=\"artifact_card_\"]"
       ],
       sub_bot_filters: [
         "[class=\"flex flex-row px-4 py-2 h-10 items-center rounded-t-xl bg-surface-l2 border border-border-l1\"]",
@@ -69,6 +65,7 @@ var SHARELM_SELECTORS = {
       url_pattern: "gemini.google.com",
       detection: null,
       user_msg: "div.query-text",
+      user_msg_exclude: ".cdk-visually-hidden",
       bot_msg: "div.markdown-main-panel"
     },
     mistral: {
@@ -83,14 +80,14 @@ var SHARELM_SELECTORS = {
       name: "Poe",
       url_pattern: "poe.com",
       detection: null,
-      user_msg: ".Prose_presets_theme-on-accent__rESxX",
-      bot_msg: ".Prose_presets_theme-hi-contrast__LQyM9"
+      user_msg: "[class*=\"Prose_presets_theme-on-accent__\"]",
+      bot_msg: "[class*=\"Prose_presets_theme-hi-contrast__\"]"
     },
     perplexity: {
       name: "Perplexity",
       url_pattern: "perplexity.ai",
       detection: null,
-      user_msg: ".font-display.text-pretty",
+      user_msg: "[class*=\"group/user-bubble\"] [data-renderer=\"lm\"]",
       bot_msg: "div.prose"
     },
     cohere: {

@@ -1135,7 +1135,8 @@ function init() {
   function queryAndUpdateConversationsGemini() {
     queryAndUpdateConversations(
         P.gemini.user_msg,
-        P.gemini.bot_msg, sub_user_selector="",sub_bot_selector="", model="gemini"
+        P.gemini.bot_msg, sub_user_selector="",sub_bot_selector="", model="gemini",
+        P.gemini.user_msg_exclude
     );
   }
 
@@ -1191,7 +1192,7 @@ function init() {
   }
 
 
-  function queryAndUpdateConversations(user_selector, bot_selector, sub_user_selector="", sub_bot_selector="", model) {
+  function queryAndUpdateConversations(user_selector, bot_selector, sub_user_selector="", sub_bot_selector="", model, user_exclude_selector="") {
     if (!shouldShare || !age_verified) {
       console.log("Sharing is disabled, not updating conversation");
       return;
@@ -1206,6 +1207,8 @@ function init() {
             if (sub_user) {
               new_user_msgs.push(sub_user.textContent);
             }
+        } else if (user_exclude_selector) {
+          new_user_msgs.push(textContentExcluding(user[i], user_exclude_selector));
         } else {
           new_user_msgs.push(user[i].textContent);
         }
@@ -1605,6 +1608,14 @@ function queryAndUpdateRating(n_messages) {
     console.error("Error in queryAndUpdateRating:", err);
     return new_ratings;
   });
+}
+
+// Returns the element's text without the text of descendants matching
+// excludeSelector (e.g. screen-reader-only "You said" labels).
+function textContentExcluding(element, excludeSelector) {
+  const clone = element.cloneNode(true);
+  clone.querySelectorAll(excludeSelector).forEach((el) => el.remove());
+  return clone.textContent;
 }
 
 function waitForElm(selector) {
